@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital e Matemática</title>
+    <style>
+        body {
+            background-color: #e6f0fa; /* Azul claro */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: #f5f5e6; /* Bege */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #1e90ff;
+        }
+        p {
+            line-height: 1.6;
+            margin: 20px;
+        }
+        .example {
+            background-color: #fff;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 5px;
+        }
+        .input-section {
+            margin: 20px;
+            text-align: center;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #1e90ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #104e8b;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Segurança Digital e Matemática</h1>
+        <p>
+            A matemática é a base da segurança digital, especialmente na criptografia, que protege informações sensíveis, como mensagens e dados bancários. A criptografia usa conceitos matemáticos, como números primos, modularidade e algoritmos, para transformar informações em códigos difíceis de decifrar sem a chave correta.
+        </p>
+        <p>
+            Um exemplo clássico é a <strong>Cifra de César</strong>, um método simples de criptografia que desloca as letras de uma mensagem por um número fixo de posições no alfabeto. Por exemplo, com um deslocamento de 3, a letra "A" se torna "D", "B" se torna "E", e assim por diante. Esse processo é baseado em aritmética modular, uma área da matemática.
+        </p>
+        <div class="example">
+            <h3>Exemplo de Criptografia</h3>
+            <p>
+                Vamos usar a Cifra de César com um deslocamento de 3. A palavra "CASA" é criptografada assim:
+            </p>
+            <ul>
+                <li>C (3ª letra) → F (6ª letra)</li>
+                <li>A (1ª letra) → D (4ª letra)</li>
+                <li>S (19ª letra) → V (22ª letra)</li>
+                <li>A (1ª letra) → D (4ª letra)</li>
+            </ul>
+            <p>Resultado: <strong>CASA</strong> se torna <strong>FDVD</strong>.</p>
+        </div>
+        <div class="input-section">
+            <h3>Teste a Cifra de César</h3>
+            <input type="text" id="inputText" placeholder="Digite uma palavra">
+            <button onclick="encryptText()">Criptografar</button>
+            <div id="result"></div>
+        </div>
+        <footer>
+            Desenvolvido para a atividade de Segurança Digital e Matemática
+        </footer>
+    </div>
+    <script>
+        function encryptText() {
+            const input = document.getElementById('inputText').value.toUpperCase();
+            const shift = 3;
+            let result = '';
+
+            for (let i = 0; i < input.length; i++) {
+                const char = input[i];
+                if (char.match(/[A-Z]/)) {
+                    const code = char.charCodeAt(0) - 65; // Converte para 0-25
+                    const shifted = (code + shift) % 26; // Aplica deslocamento
+                    result += String.fromCharCode(shifted + 65); // Converte de volta
+                } else {
+                    result += char; // Mantém caracteres não alfabéticos
+                }
+            }
+
+            document.getElementById('result').innerText = `Palavra criptografada: ${result || 'Nenhuma palavra inserida'}`;
+        }
+    </script>
+</body>
+</html>
